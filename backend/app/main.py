@@ -9,6 +9,7 @@ import psycopg2
 import redis
 
 from app.config import settings
+from app.database import verify_db_connection
 from app.logging_config import (
     setup_logging,
     LoggingMiddleware,
@@ -30,15 +31,21 @@ request_counter = 0
 async def lifespan(app: FastAPI):
     # Startup actions
     start_audit_writer()
+    await verify_db_connection()
     yield
     # Shutdown actions
     stop_audit_writer()
+
+from app.routers.recycle_bin import router as recycle_bin_router
 
 app = FastAPI(
     title="Compass ERP API Core",
     version="1.0.0",
     lifespan=lifespan
 )
+
+# Register routers
+app.include_router(recycle_bin_router)
 
 # Apply CORS Policy
 app.add_middleware(

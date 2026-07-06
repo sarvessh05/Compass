@@ -41,5 +41,8 @@ These are the immediate steps to kick off the development of **Compass**:
   - [x] Add `backend/requirements.txt` with base server libraries.
   - [x] Create `backend/app/main.py` containing basic endpoints.
   - [x] Create `backend/app/config.py` using Pydantic Settings.
-- [ ] Configure connection pooling to the Neon Database (**Phase 1**).
-  - [ ] Add Neon database session dependencies and verify connection via a startup probe.
+- [x] Configure connection pooling to the Neon Database (**Phase 1**).
+  - [x] **5. Verification**
+  - [x] Verify connection pooling healthcare check works
+  - [x] Verify query interceptor successfully applies soft-delete filter in SELECT queries
+  - [x] Verify Recycle Bin API restores and purges correctly.

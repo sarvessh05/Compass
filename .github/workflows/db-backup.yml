@@ -1,0 +1,27 @@
+name: Daily Neon Database Backup
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # Every day at 00:00 UTC
+  workflow_dispatch:     # Allow manual trigger from GitHub UI
+
+jobs:
+  neon-branch-backup:
+    name: Create Neon Branch Backup
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Create Daily Neon DB Branch
+        run: |
+          BACKUP_NAME="backup-$(date +'%Y%m%d-%H%M%S')"
+          echo "Creating Neon database branch backup named: $BACKUP_NAME"
+          
+          curl -X POST "https://console.neon.tech/api/v2/projects/${{ secrets.NEON_PROJECT_ID }}/branches" \
+            -H "Authorization: Bearer ${{ secrets.NEON_API_KEY }}" \
+            -H "Content-Type: application/json" \
+            -d "{
+              \"branch\": {
+                \"name\": \"$BACKUP_NAME\",
+                \"parent_id\": \"${{ secrets.NEON_PARENT_BRANCH_ID }}\"
+              }
+            }"
